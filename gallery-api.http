@@ -1,0 +1,49 @@
+### Kich ban 1: Login ROLE_ADMIN
+POST http://localhost:8080/api/gallery/auth/login
+Content-Type: application/json
+
+{
+  "username": "admin",
+  "password": "123456"
+}
+
+### Kich ban 1: ROLE_ADMIN xem toan bo artwork
+GET http://localhost:8080/api/gallery/artworks
+Authorization: Bearer {{adminAccessToken}}
+
+### Kich ban 2: Login ROLE_ARTIST
+POST http://localhost:8080/api/gallery/auth/login
+Content-Type: application/json
+
+{
+  "username": "artist1",
+  "password": "123456"
+}
+
+### Kich ban 2: ROLE_ARTIST chi thay public + artwork cua chinh minh
+GET http://localhost:8080/api/gallery/artworks
+Authorization: Bearer {{artistAccessToken}}
+
+### Kich ban 3: Khong truyen Access Token -> 401
+GET http://localhost:8080/api/gallery/artworks
+
+### Kich ban 4: Logout bang refresh token
+POST http://localhost:8080/api/gallery/auth/logout
+Content-Type: application/json
+Authorization: Bearer {{artistAccessToken}}
+
+{
+  "refreshToken": "{{artistRefreshToken}}"
+}
+
+### Kich ban 4: Dung lai Access Token cu sau logout -> 401
+GET http://localhost:8080/api/gallery/artworks
+Authorization: Bearer {{artistAccessToken}}
+
+### Refresh access token
+POST http://localhost:8080/api/gallery/auth/refresh
+Content-Type: application/json
+
+{
+  "refreshToken": "{{artistRefreshToken}}"
+}
